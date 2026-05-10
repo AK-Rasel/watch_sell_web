@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { AiOutlineClose } from "react-icons/ai";
+import { FaSearch } from "react-icons/fa";
+import { PiShoppingCart } from "react-icons/pi";
 import { RiCloseFill } from "react-icons/ri";
 import { SlMenu } from "react-icons/sl";
-import { PiShoppingCart } from "react-icons/pi";
-import { FaSearch } from "react-icons/fa";
-import { AiOutlineClose } from "react-icons/ai";
-import useCarts from "../hooks/useCarts";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import useAxiosPublic from "../hooks/useAxiosPublic";
+import useCarts from "../hooks/useCarts";
 
 const navLinks = [
   { name: "Home", navPath: "/", sectionId: "#home" },
@@ -106,7 +106,7 @@ const Navbar = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axiosPublic.delete(`/cart/${id}`);
+      await axiosPublic.delete(`/product/${id}`);
       refetch();
     } catch (error) {
       console.log(error.message);
@@ -120,11 +120,11 @@ const Navbar = () => {
         isSticky
           ? "text-secondary_color"
           : currentPath === "/shop" ||
-            currentPath === "/cart" ||
-            currentPath === `/product/${id}`||
-            currentPath === "/checkout"
-          ? "text-secondary_background_color"
-          : "text-text_white"
+              currentPath === "/cart" ||
+              currentPath === `/product/${id}` ||
+              currentPath === "/checkout"
+            ? "text-secondary_background_color"
+            : "text-text_white"
       }`}
     >
       {navItem.name === "Shop" ? (
@@ -167,16 +167,15 @@ const Navbar = () => {
               isSticky
                 ? "text-secondary_color"
                 : currentPath === "/shop" ||
-                  currentPath === "/cart" ||
-                  currentPath === `/product/${id}`||
-                  currentPath === "/checkout"
-                ? "text-secondary_background_color"
-                : "text-text_white"
+                    currentPath === "/cart" ||
+                    currentPath === `/product/${id}` ||
+                    currentPath === "/checkout"
+                  ? "text-secondary_background_color"
+                  : "text-text_white"
             }`}
           >
             <Link to="/">
               Smart<span className="text-primary_color">.</span> Watch
-               
             </Link>
           </h1>
           <div className="hidden lg:block">
@@ -299,7 +298,7 @@ const Navbar = () => {
                         : handleNavigation(
                             e,
                             navItem.navPath,
-                            navItem.sectionId
+                            navItem.sectionId,
                           )
                     }
                     to={navItem.navPath}

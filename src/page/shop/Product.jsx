@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import { useParams } from "react-router-dom";
-import useAxiosPublic from "../../hooks/useAxiosPublic";
 import { useQuery } from "@tanstack/react-query";
-import ShopBanner from "../../components/ShopBanner";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { CiShare2 } from "react-icons/ci";
 import { IoArrowDown, IoArrowUp } from "react-icons/io5";
 import { LuShoppingCart } from "react-icons/lu";
-import { CiShare2 } from "react-icons/ci";
-import Tabs from "../../components/Tabs/Tabs";
-import Tab from "../../components/Tabs/Tab";
-import TabPanel from "../../components/Tabs/TabPanel";
-import TabList from "../../components/Tabs/TabList";
-import StarRating from "../../components/StarRating";
 import { RiCloseFill } from "react-icons/ri";
-import toast from "react-hot-toast";
-import useCarts from "../../hooks/useCarts";
+import { useParams } from "react-router-dom";
 import Loading from "../../components/Loading";
+import ShopBanner from "../../components/ShopBanner";
+import StarRating from "../../components/StarRating";
+import Tab from "../../components/Tabs/Tab";
+import TabList from "../../components/Tabs/TabList";
+import TabPanel from "../../components/Tabs/TabPanel";
+import Tabs from "../../components/Tabs/Tabs";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+import useCarts from "../../hooks/useCarts";
 
 const Product = () => {
   const [rating, setRating] = useState(0);
@@ -24,7 +24,7 @@ const Product = () => {
   const { id } = useParams();
   const axiosPublic = useAxiosPublic();
   const [quantity, setQuantity] = useState(1);
- const [_, refetch] = useCarts();
+  const [_, refetch] = useCarts();
 
   const {
     data: product = null,
@@ -34,16 +34,18 @@ const Product = () => {
   } = useQuery({
     queryKey: ["product", id],
     queryFn: async () => {
-      const res = await axiosPublic.get(`/cart/${id}`);
+      const res = await axiosPublic.get(`/product/${id}`);
       return res.data;
     },
     enabled: !!id,
   });
 
   if (isLoading) {
-    return <div className="h-screen flex justify-center items-center">
-      <Loading/>
-    </div>;
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <Loading />
+      </div>
+    );
   }
 
   if (isError) {
@@ -51,11 +53,11 @@ const Product = () => {
   }
 
   if (!product) {
-    return <div className="h-screen flex justify-center items-center">
-      
-      
-<div >No product found</div>
-    </div>;
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <div>No product found</div>
+      </div>
+    );
   }
 
   const {
@@ -97,6 +99,7 @@ const Product = () => {
     };
 
     try {
+      console.log(_id);
       const res = await axiosPublic.put(`/cart/${_id}`, productData);
 
       if (res.status === 200) {
@@ -150,7 +153,7 @@ const Product = () => {
   };
 
   return (
-    <section className="mt-32 " >
+    <section className="mt-32 ">
       <div className="bg-text_white py-24 text-center">
         <ShopBanner
           routePath={

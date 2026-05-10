@@ -1,16 +1,14 @@
-import { useState } from "react";
-import CartProgress from "../../components/CartProgress";
-import ShopBanner from "../../components/ShopBanner";
 import { IoArrowDown, IoArrowUp } from "react-icons/io5";
 import { PiCompass } from "react-icons/pi";
-import useCarts from "../../hooks/useCarts";
-import useAxiosPublic from "../../hooks/useAxiosPublic";
 import { Link } from "react-router-dom";
+import CartProgress from "../../components/CartProgress";
+import ShopBanner from "../../components/ShopBanner";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
+import useCarts from "../../hooks/useCarts";
 
 const Cart = () => {
   const [allCarts, refetch, isLoading] = useCarts();
   const axiosPublic = useAxiosPublic();
-
 
   const handleQuantityChange = async (cart, newQuantity) => {
     console.log(newQuantity);
@@ -160,7 +158,7 @@ const Cart = () => {
                             onChange={(e) =>
                               handleQuantityChange(
                                 cart,
-                                parseInt(e.target.value)
+                                parseInt(e.target.value),
                               )
                             }
                             className="w-14 text-center text-xl text-slate-600"
@@ -197,9 +195,11 @@ const Cart = () => {
                     £{calculateTotal()}
                   </span>
                 </div>
-                <Link to={`/checkout`}><button  className="bg-primary_color text-white py-4 px-8 rounded-full font-semibold hover:bg-purple-700 transition duration-300">
-                  PROCEED TO CHECKOUT
-                </button></Link>
+                <Link to={`/checkout`}>
+                  <button className="bg-primary_color text-white py-4 px-8 rounded-full font-semibold hover:bg-purple-700 transition duration-300">
+                    PROCEED TO CHECKOUT
+                  </button>
+                </Link>
               </div>
             </div>
           </div>

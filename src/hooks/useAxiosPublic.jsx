@@ -1,7 +1,7 @@
 import axios from "axios";
 const axiosOpen = axios.create({
-  baseURL: "https://single-product-server.onrender.com/api/v1/",
-  timeout: 1000,
+  baseURL: "https://watch-sell-server-xgqk.vercel.app/api/v1/",
+  timeout: 10000,
 });
 const useAxiosPublic = () => {
   return axiosOpen;
